@@ -5,6 +5,34 @@ PseudoTV for Kodi
 
 [View branch download information.](#branches-guide)
 
+## Project Stewardship
+
+PseudoTV is a Kodi script add-on that builds a channel-surfing experience from
+the user's local video library. It ships Kodi entry points, settings, language
+resources, skins, and media assets needed by the add-on package.
+
+### Repository layout
+
+- `addon.xml` - Kodi add-on metadata and dependency declarations.
+- `default.py` - script entry point for launching the overlay.
+- `service.py` - optional Kodi startup service.
+- `resources/lib/` - add-on implementation modules.
+- `resources/skins/`, `resources/images/`, `resources/logos/` - bundled UI
+  and channel artwork.
+- `scripts/validate.sh` - local validation entry point used by CI.
+
+### Validation
+
+Run the non-destructive validation suite from the repository root:
+
+```bash
+./scripts/validate.sh
+```
+
+The validator parses XML metadata/settings files and checks Python syntax for
+the add-on entry points and implementation modules. Full runtime validation
+still requires installing the add-on in Kodi with a populated video library.
+
 
 ![screenshot](https://github.com/Steveb1968/script.pseudotv/blob/master/resources/screenshots/screenshot-01.png?raw=true)
 

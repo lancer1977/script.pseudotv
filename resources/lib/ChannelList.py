@@ -771,7 +771,7 @@ class ChannelList:
                 del self.showGenreList[:]
                 return
 
-            match = re.search('"studio" *: *\[(.*?)\]', f)
+            match = re.search(r'"studio" *: *\[(.*?)\]', f)
 
             network = ''
 
@@ -812,7 +812,7 @@ class ChannelList:
                 show = match.group(1).strip()
                 self.showList.append([show, network])
 
-            match = re.search('"genre" *: *\[(.*?)\]', f)
+            match = re.search(r'"genre" *: *\[(.*?)\]', f)
 
             if match:
                 genres = match.group(1).split(',')
@@ -880,7 +880,7 @@ class ChannelList:
                 del studioList[:]
                 break
 
-            match = re.search('"genre" *: *\[(.*?)\]', f)
+            match = re.search(r'"genre" *: *\[(.*?)\]', f)
 
             if match:
                 genres = match.group(1).split(',')
@@ -909,7 +909,7 @@ class ChannelList:
                         else:
                             self.movieGenreList.append(genre.strip('"').strip())
 
-            match = re.search('"studio" *: *\[(.*?)\]', f)
+            match = re.search(r'"studio" *: *\[(.*?)\]', f)
 
             if match:
                 studios = match.group(1).split(',')
@@ -1067,7 +1067,7 @@ class ChannelList:
                             #values needed to reset watched status should be captured whether or not the setting is enabled, in case user changes setting later
                             playcount = re.search('"playcount" *: *([0-9]+)', f)
                             lastplayed = re.search('"lastplayed" *: *"(.*?)"', f)
-                            resumePosition = re.search('"position" *: *([0-9]+\.[0-9]),', f)
+                            resumePosition = re.search(r'"position" *: *([0-9]+\.[0-9]),', f)
                             id = re.search('"id" *: *([0-9]+)', f)
 
                             playcountval = playcount.group(1)
@@ -1096,7 +1096,7 @@ class ChannelList:
                                 # This is a movie
                                 if showtitle == None or len(showtitle.group(1)) == 0:
                                     tmpstr += title.group(1)
-                                    years = re.search('"year" *: *([\d.]*\d+)', f)
+                                    years = re.search(r'"year" *: *([\d.]*\d+)', f)
                                     year = ('({})'.format(years.group(1)))
 
                                     if len(years.group(1)) > 0 and self.YearEpInfo == 'false':
